@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Digital Clock Project</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <style>
+      body {
+        
+        background-color: black;
+        
+      }
+      .cont2 {
+        height: 100vh;
+        width: 100vw;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        flex-direction: column;
+        padding-top: 20px;
+      }
+      .box {
+        background-color: rgb(154, 154, 154);
+        border-radius: 50%;
+        color: white;
+        height: 400px;
+        width: 400px;
+        position: relative;
+        z-index: 1;
+      }
+      
+      
+      .container1 {
+        display: flex;
+        align-self: flex-start;
+        flex-direction: row;
+        margin-bottom: 85px;
+        background-color: rgb(154, 154, 154);
+        color: white;
+      }
+      .day {
+        margin-left: 1350px;
+      }
+      .date {
+        margin-left: 25px;
+      }
+      .time {
+        display: flex;
+        flex-direction: row;
+        gap: 20px;
+        position: relative;
+        z-index: 2;
+      }
+      p {
+        /* padding: 25px; */
+        position: relative;
+        bottom: 235px;
+        font-size: 3rem;
+        color: aliceblue;
+
+        /* border: 2px solid red;
+            margin: 8px; */
+      }
+      .flip {
+        display: inline-block;
+        transform: rotateX(90deg);
+        transition: transform 0.5s ease-in-out;
+      }
+
+    </style>
+  </head>
+  <body>
+    <div class="cont2">
+      <div class="container1">
+        <div class="date"></div>
+        <div class="day"></div>
+      </div>
+
+      <div class="box"></div>
+      <div class="time">
+        <p class="hour">hour</p>
+        <p class="min">min</p>
+        <p class="sec">sec</p>
+        <p class="ampm">ampm</p>
+      </div>
+    </div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <script>
+      const today = new Date();
+      const days = [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+      ];
+      const dayName = days[today.getDay()];
+      const dateString = today.toLocaleDateString(); // Example: 10/18/2025
+      document.querySelector(".day").innerHTML = dayName;
+      document.querySelector(".date").innerHTML = dateString;
+      // time code.................................................................................
+
+      // store last values to detect change
+
+      let last = { h: "", m: "", s: "" };
+
+      function pad(n) {
+        return n.toString().padStart(2, "0");
+      }
+
+      function updateFlip(className, value) {
+        const el = document.querySelector(`.${className}`);
+        if (el.textContent !== value) {
+          el.classList.add("flip"); // CSS class add karenge animation ke liye
+          setTimeout(() => {
+            el.textContent = value; // number change
+            el.classList.remove("flip"); // reset animation
+          }, 500); // animation duration
+        }
+      }
+
+      function updateTime() {
+        const now = new Date();
+        let hours = now.getHours();
+        const minutes = now.getMinutes();
+        const seconds = now.getSeconds();
+        const ampm = hours >= 12 ? "PM" : "AM";
+
+        hours = hours % 12;
+        hours = hours ? hours : 12;
+
+        const h = pad(hours),
+          m = pad(minutes),
+          s = pad(seconds);
+
+        if (last.h !== h) updateFlip("hour", h);
+        if (last.m !== m) updateFlip("min", m);
+        if (last.s !== s) updateFlip("sec", s);
+        document.querySelector(".ampm").textContent = ampm;
+
+        last = { h, m, s };
+      }
+
+      updateTime();
+      setInterval(updateTime, 1000);
+    </script>
+  </body>
+</html>
